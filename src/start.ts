@@ -6,6 +6,15 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === 'serverFn',
 });
 
+const canonicalHostMiddleware = createMiddleware().server(({ next, request }) => {
+  const url = new URL(request.url);
+  if (url.hostname === 'www.liangfei.dev') {
+    url.hostname = 'liangfei.dev';
+    throw redirect({ href: url.href, statusCode: 301 });
+  }
+  return next();
+});
+
 const llmMiddleware = createMiddleware().server(({ next, request }) => {
   const url = new URL(request.url);
   const { pathname } = url;
@@ -27,6 +36,6 @@ const llmMiddleware = createMiddleware().server(({ next, request }) => {
 
 export const startInstance = createStart(() => {
   return {
-    requestMiddleware: [csrfMiddleware, llmMiddleware],
+    requestMiddleware: [canonicalHostMiddleware, csrfMiddleware, llmMiddleware],
   };
 });
