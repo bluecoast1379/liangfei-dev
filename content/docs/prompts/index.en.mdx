@@ -1,0 +1,50 @@
+---
+title: Prompting Patterns
+description: Write prompts as executable contracts rather than prose — explicit goals, non-goals, falsifiable acceptance criteria, and stop conditions.
+icon: MessageSquareCode
+kind: prompt
+tools: ["prompts", "claude-code", "codex", "antigravity"]
+tags: ["contract", "acceptance", "anti-hallucination"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## First Principle: Prompts Are Task Contracts, Not Spells
+
+Most mediocre outputs are not model failures — they are underspecified contracts. Structuring engineering and product tasks into four explicit blocks consistently eliminates drift:
+
+1. **Goal**: The single observable outcome that must exist when done.
+2. **Non-Goals**: Explicit guardrails preventing unrequested refactors, dependency churn, or scope creep.
+3. **Acceptance Criteria**: Falsifiable checks (commands, exit codes, rendered states) so the agent cannot claim success by intuition.
+4. **Stop Condition**: When to pause and report blockers instead of silently improvising workarounds.
+
+## Reusable Four-Block Contract Template
+
+```markdown
+## Goal
+[1-2 sentences describing the exact deliverable and end state]
+
+## Non-Goals
+- Do not modify [out-of-scope modules/configs]
+- Do not add [unnecessary third-party dependencies]
+
+## Acceptance Criteria
+1. [Concrete observable behavior or artifact]
+2. Run `[exact verification command]` and report actual results
+
+## Constraints & Stop Condition
+- Read existing files and installed type definitions before writing code; never guess APIs.
+- If repository state or prerequisites differ from expectations, stop and report the delta first.
+```
+
+## Common Anti-Patterns vs. Fixes
+
+| Weak Prompt | Failure Mode | High-Signal Revision |
+| --- | --- | --- |
+| "Make this page look cleaner" | Unbounded aesthetics cause random rewrites | "Keep the 3-column layout and theme tokens; only refine mobile sidebar spacing and code-block overflow" |
+| "Double-check that everything works" | Encourages verbal reassurance without execution | "Run `tsc --noEmit` and `pnpm build`; fix every error until both exit with code 0" |
+| Packing 5 unrelated tasks into one prompt | Diluted attention drops tail requirements | Split into phase 1 (inspect + lock plan) and phase 2 (scoped execution) |
+
+<Callout type="tip" title="Reset dirty context early">
+If a session crosses ~10 turns of back-and-forth patches, stop patching inside polluted context. Ask the agent for a 15-line handoff summary (locked decisions, touched files, remaining items) and continue in a fresh session.
+</Callout>

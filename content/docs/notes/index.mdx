@@ -1,0 +1,30 @@
+---
+title: 原子技巧速记（快车道）
+description: 3 分钟可读可抄的日常 AI 实战笔记与踩坑备忘，持续追加。
+icon: FileText
+kind: tip
+tools: ["claude-code", "codex", "antigravity", "grok-bot"]
+tags: ["til", "quick-tips", "notes"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+这里是低摩擦更新的“快车道”——不需要写长篇大论，每条技巧保持在 **痛点 + 做法 + 边界** 三段内，积累成体系后再升格到左侧对应专题。
+
+---
+
+## 2026-12-07 · 开源旧私有仓库前，光 `git push --force` 不够
+
+**痛点**：把曾经提过 PR 的私有仓库清历史后直接改 Public，旧 PR 里包含的简历 PDF、手机号或配置密钥依然可能通过 GitHub 的 `refs/pull/<id>/head` 残留在公网。
+
+**做法**：本地彻底重建干净 Git 历史后，在 GitHub 上新建/重建同名公开仓库再推送，而不是把留有历史 PR 记录的旧私有仓直接点“Make Public”。
+
+**适用范围**：任何曾包含个人隐私、真实业务数据或配置文件的私有仓库转开源。
+
+---
+
+## 2026-12-07 · 让 Agent 读 `node_modules/**/*.d.ts` 比读二手教程准 10 倍
+
+**痛点**：AI 框架（Fumadocs、TanStack Start、Cloudflare Vite Plugin 等）月月迭代，模型训练记忆和半年以前的博客经常把已废弃的配置项当成最新写法。
+
+**做法**：依赖装好后，直接要求 Agent 读取 `node_modules/<pkg>/dist/*.d.ts` 里的真实导出签名再写业务代码，能一次性绕开 90% 的版本漂移报错。

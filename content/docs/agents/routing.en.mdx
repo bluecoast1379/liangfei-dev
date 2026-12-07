@@ -1,0 +1,44 @@
+---
+title: Multi-Agent Routing
+description: How to dispatch tasks across Claude Code, Codex, Antigravity, and Grok Bot based on execution surface and strengths.
+icon: Scale
+kind: comparison
+tools: ["claude-code", "codex", "antigravity", "grok-bot"]
+tags: ["routing", "multi-agent", "workflow"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## Core Principle: Match the Execution Surface, Not the Hype
+
+Agents differ most in their **runtime surface, verification tools, and live context sources** rather than raw model benchmarks. My practical routing matrix:
+
+| Agent | Strongest Surface | Ideal Tasks | Avoid Using For |
+| --- | --- | --- | --- |
+| **Claude Code** | Deep multi-file reasoning, terminal loops, Hooks, and custom slash workflows | Complex feature builds, core refactors, test-driven iteration | Live social-pulse monitoring or visual browser QA |
+| **Codex** | Isolated sandboxes, parallel branches, disciplined diff-first code review | Independent cross-model PR review, isolated batch fixes & test runs | Tasks requiring local GUI or interactive browser sessions |
+| **Antigravity** | Multimodal execution, built-in browser verification, subagent/workflow orchestration | Full-stack build + live visual verification, parallel research pipelines | Trivial one-line shell edits |
+| **Grok Bot** | Real-time X / web signal discovery, rapid sentiment and release tracking | Tracking fresh model/SDK releases, surfacing real practitioner gotchas | Editing repositories or replacing official API docs |
+
+## High-Reliability Pattern: Cross-Model Closed Loop
+
+Letting the same model write and approve its own code preserves blind spots. Split roles instead:
+
+<Steps>
+<Step>
+### Signal & Grounding (Grok Bot + Official Docs)
+Use Grok Bot to spot fresh community gotchas, then confirm exact APIs against official docs or installed type definitions.
+</Step>
+<Step>
+### Scoped Implementation (Claude Code / Antigravity)
+Implement on a clean feature branch and pass local typecheck, lint, and build checks first.
+</Step>
+<Step>
+### Cross-Model Review (Codex ↔ Claude Code)
+Hand the diff to a different model family for adversarial review focused on edge cases, security boundaries, and unverified assumptions.
+</Step>
+<Step>
+### Live End-to-End Verification (Antigravity Browser / CLI)
+Run the real server or preview build and verify critical user flows (search, locale switch, responsive layout) before shipping.
+</Step>
+</Steps>

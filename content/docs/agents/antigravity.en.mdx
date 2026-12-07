@@ -1,0 +1,31 @@
+---
+title: Antigravity Playbook
+description: Leveraging Antigravity's built-in browser QA, modular Skills/Rules, subagent isolation, and multi-step workflow orchestration.
+icon: Sparkles
+kind: tip
+tools: ["antigravity"]
+tags: ["browser", "skills", "subagents", "workflows"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## 1. Make Visual Browser Verification the Default Gate
+
+One of Antigravity's biggest edges over terminal-only coding agents is **end-to-end visual verification in its built-in browser**:
+
+- After changing routes, themes, i18n, or search UI, instruct Antigravity to boot the local dev server and click through real user journeys (home render, locale switch, `⌘K` search, dark/light toggle, responsive layout) while checking for console errors.
+- When evaluating external templates or licenses, let the browser subagent inspect the live page and license terms directly instead of relying on stale search snippets.
+
+## 2. Separate Always-On Rules From On-Demand Skills
+
+- **Always-on Rules**: Keep strictly to universal non-negotiables (branch hygiene, secret protection, verification gates).
+- **Modular Skills**: Package specialized workflows (Cloudflare deployment, bilingual tip publishing, migrations) as `SKILL.md` files that stay zero-cost until triggered.
+
+## 3. Delegate Isolated & Parallel Work Cleanly
+
+- **Single heavy side-quest** (live browser inspection, broad read-only codebase survey) → delegate to a subagent so your main thread stays crisp.
+- **High fan-out batch tasks** (e.g., translating 20 pages into `zh-TW`, `ja`, and `ko` with uniform validation) → orchestrate via a workflow script and aggregate checks at the end.
+
+<Callout type="tip" title="Two-step execution cuts rework drastically">
+Ask Antigravity to inspect reality and surface 3–4 key decisions first, lock those decisions, and only then run full implementation + live browser verification.
+</Callout>

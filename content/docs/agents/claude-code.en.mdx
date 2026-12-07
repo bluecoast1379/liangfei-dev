@@ -1,0 +1,37 @@
+---
+title: Claude Code Playbook
+description: Lean CLAUDE.md layering, deterministic Hooks gates, subagent context isolation, and practical guardrails.
+icon: Terminal
+kind: tip
+tools: ["claude-code"]
+tags: ["claude-md", "hooks", "subagents", "context"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## 1. Keep `CLAUDE.md` Short and Contractual
+
+`CLAUDE.md` is loaded into every session; bloated instruction files dilute instruction following:
+
+- **Stay under ~80 lines**: Keep only build/test commands, branch rules, directory boundaries, and recurring anti-patterns.
+- **Load deep guides on demand**: Move domain-specific SOPs into modular `skills/` or subfolder docs loaded only when relevant.
+- **Harden mistakes structurally**: When the same mistake happens twice, encode it into a linter, type constraint, or check script instead of adding another paragraph of prose.
+
+## 2. Move Must-Pass Rules Into Hooks, Not Prose
+
+Relying on prompt reminders ("remember to scan secrets / run typecheck") eventually fails in long sessions. Offload deterministic gates to Hooks or pre-commit checks:
+
+- Auto-run formatting or targeted type checks after edits;
+- Block commits on secret patterns (API keys, private IDs, phone numbers);
+- Feed exact error output back to the agent for immediate self-healing.
+
+## 3. Isolate Heavy Exploration With Subagents
+
+Reading 20 files directly in the main session consumes context before implementation even starts:
+
+- Dispatch a **read-only research subagent** to trace call paths and return only file pointers + verified findings;
+- Execute edits and verification in a clean main context.
+
+<Callout type="warn" title="Avoid session drift">
+Never stack 3 unrelated features in one marathon session. Start fresh or `/clear` once a task is verified and committed so old assumptions do not bleed into the next feature.
+</Callout>

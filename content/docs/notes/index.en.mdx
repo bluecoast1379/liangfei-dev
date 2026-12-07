@@ -1,0 +1,30 @@
+---
+title: Atomic Notes (Fast Lane)
+description: Bite-sized, high-signal AI engineering tips and gotchas captured in 3 minutes and continuously appended.
+icon: FileText
+kind: tip
+tools: ["claude-code", "codex", "antigravity", "grok-bot"]
+tags: ["til", "quick-tips", "notes"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+This is the low-friction fast lane: short *problem → fix → boundary* entries captured right after real work. Once related notes accumulate, they get promoted into dedicated playbooks or reusable skills.
+
+---
+
+## 2026-12-07 · Force-pushing is not enough before making an old private repo public
+
+**Problem**: Even after rewriting history and force-pushing all branches, GitHub can still retain historical commits from old pull requests under `refs/pull/<id>/head` — exposing deleted resumes, phone numbers, or config IDs once flipped to Public.
+
+**Fix**: Rebuild a clean Git history locally, then push into a freshly created public repository (or recreate the repository cleanly) rather than toggling an old PR-bearing private repo directly to Public.
+
+**Scope**: Any private repository that ever held personal PII, credentials, or private business data.
+
+---
+
+## 2026-12-07 · Have your agent read `node_modules/**/*.d.ts` instead of guessing from blog posts
+
+**Problem**: Fast-moving frameworks (Fumadocs, TanStack Start, Cloudflare Vite Plugin) frequently change config signatures; training data and 6-month-old tutorials often recommend deprecated APIs.
+
+**Fix**: Right after installing dependencies, point the agent at the installed `node_modules/<pkg>/dist/*.d.ts` definitions before writing integration code. This eliminates ~90% of version-drift errors on the first build.

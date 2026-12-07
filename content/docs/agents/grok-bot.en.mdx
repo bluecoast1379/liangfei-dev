@@ -1,0 +1,39 @@
+---
+title: Grok Bot Playbook
+description: Using Grok Bot as a real-time X (Twitter) technical radar — filtering hype, capturing practitioner gotchas, and feeding verified tips into your playbook.
+icon: Zap
+kind: tip
+tools: ["grok-bot"]
+tags: ["research", "x-twitter", "radar", "automation"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## Core Role: Real-Time Signal Radar, Not Code Executor
+
+Grok Bot's distinct edge is **native access to real-time X (Twitter) practitioner discussions**. New CLI flags, SDK regressions, and clever agent workflows often surface on X 1–2 weeks before documentation or search engines catch up.
+
+## Three High-Signal Prompt Patterns
+
+### 1. Filter Out Hype and Surface Real Practitioner Evidence
+
+```text
+Search X posts from the last 7 days about [tool/model, e.g. Claude Code Hooks / Codex / Fumadocs]:
+- Exclude reposted press releases, engagement farming, and generic hype.
+- Keep only posts with concrete config snippets, error traces, benchmarks, or production lessons.
+- Group output into: (1) Reproducible tricks, (2) Known bugs/gotchas, (3) Unverified claims — with author handles and links.
+```
+
+### 2. Rapid Release-Regression Triage
+
+Right after a major model or CLI release, ask Grok Bot for the top 5 breaking changes or regressions reported in the last 72 hours, then cross-check against official release notes before upgrading.
+
+### 3. Signal → Verify → Publish Loop
+
+1. **Discover with Grok Bot**: Catch emerging workflows or edge cases early;
+2. **Reproduce locally**: Test the trick inside Claude Code / Codex / Antigravity on a real repo;
+3. **Publish here**: Mark an entry `status: verified` only after hands-on verification — never republish unverified social threads.
+
+<Callout type="warn" title="Verification boundary">
+Never paste CLI flags or SDK configs straight from social summaries into production. Always cross-verify against official docs or locally installed `.d.ts` / `--help`.
+</Callout>

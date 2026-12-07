@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & generated artifacts
+dist/
+.output/
+.source/
+.tanstack/
+.nitro/
+.vinxi/
+.wrangler/
+.vite/
+src/routeTree.gen.ts
+
+# Local environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Private / scratch files
+.private/
+workflow/local/
+
+# OS & editor
+.DS_Store
+*.log
+.idea/

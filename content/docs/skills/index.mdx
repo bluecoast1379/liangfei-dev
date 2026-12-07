@@ -1,0 +1,46 @@
+---
+title: Skills 设计与复用
+description: 如何把反复出现的 AI 动作封装成跨 Agent 可复用的 SKILL.md，并用本仓自带 Skill 实现低摩擦更新。
+icon: Wrench
+kind: skill
+tools: ["skills", "claude-code", "codex", "antigravity"]
+tags: ["skill-md", "automation", "reusable"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## 什么时候应该写一个 Skill？
+
+不要为一次性需求写 Skill。当某个动作满足以下任意两条时，就值得沉淀为 `skills/<skill-name>/SKILL.md`：
+
+- 你在最近两周内**手工重复喂过 3 次以上**相似的规则、模板或验收清单；
+- 动作有**明确的触发条件与不可跳过门禁**（例如脱敏检查、格式校验、多语言同步）；
+- 你希望这套标准在 **Claude Code、Codex、Antigravity** 之间保持一致口径。
+
+## 好 Skill 的四个设计标准
+
+1. **精准的 `description`（触发路由）**：写清「什么时候触发」和「什么时候不要触发」，避免污染无关对话。
+2. **短而硬的 SOP**：把核心步骤控制在 1 页内；详细参考模板放进同目录的 `references/`，按需加载。
+3. **脚本接管确定性动作**：格式校验、敏感信息扫描、目录生成这类确定性逻辑用脚本跑，别让大模型用肉眼数。
+4. **明确失败即停止**：脚本报错或存在脱敏疑点时直接拦截，不让 Agent 自行跳过检查。
+
+## 本仓库自带的可执行 Skill
+
+本仓库根目录 `skills/` 采用标准目录结构，直接可被主流 Agent 读取或安装：
+
+<Files>
+  <Folder name="skills" defaultOpen>
+    <Folder name="publish-ai-tip" defaultOpen>
+      <File name="SKILL.md" />
+    </Folder>
+  </Folder>
+</Files>
+
+### `publish-ai-tip`：把对话里的实战技巧 3 分钟沉淀进本站
+
+每当你在日常用 Claude Code / Codex / Antigravity / Grok Bot 发现一个好技巧时，直接唤起本 Skill（源码见 [`skills/publish-ai-tip/SKILL.md`](https://github.com/bluecoast1379/liangfei-dev/blob/main/skills/publish-ai-tip/SKILL.md)）：
+
+1. 从当前对话提取「痛点 → 做法/配置 → 反例与版本边界」；
+2. 按约定生成简体中文 `.mdx` 与英文 `.en.mdx`（以及未来开启的 `zh-TW` / `ja` / `ko`）；
+3. 自动执行 `pnpm run check`（敏感信息扫描 + Frontmatter 校验 + 类型检查 + 完整构建）；
+4. 全部通过后输出可审核的 diff 与提交建议。

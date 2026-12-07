@@ -1,0 +1,37 @@
+---
+title: 介绍
+description: 梁飞的开源 AI 实战手册：提示词工程、可安装 Skills，以及 Claude Code、Codex、Antigravity、Grok Bot 等 Agent 工作流。
+icon: BookOpen
+kind: guide
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## 这里是什么？
+
+**liangfei.dev** 是我持续维护的开源 **AI 实战知识库与可执行资产库**。
+
+相比泛泛而谈的“工具测评”或“100 个神级 Prompt”，这里只记录在真实产品、代码与自动化交付中反复验证有效的方法：
+
+- **可复现的工程化技巧**：每条内容尽量给清「适用场景 → 具体做法/配置 → 踩坑边界」，并标注**实测日期与生效状态**。
+- **人机双端消费**：人类可以直接阅读或用 `⌘K` 全文搜索；AI Agent 可以通过 [`/llms.txt`](/llms.txt)、[`/llms-full.txt`](/llms-full.txt) 以及任意页面的 `.md` 后缀直接拉取原文，也可以直接复用仓库中的 `skills/`。
+- **活的 Proof of Work**：我的个人经历、代表开源项目与脱敏简历统一沉淀在 [关于我与开源作品](/about)。
+
+<Callout type="info" title="怎么用这个仓库最高效？">
+如果你正在使用 Claude Code、Codex 或 Antigravity，可以直接把本页右上角的 **Copy Markdown** 丢给 Agent，或者直接让它读取 `https://liangfei.dev/llms.txt` 按需索引。
+</Callout>
+
+## 内容导航
+
+<Cards>
+  <Card title="多 Agent 分工与路由" href="/agents/routing" description="什么时候派给 Claude Code、Codex、Antigravity 或 Grok Bot？用一张决策矩阵理清边界。" />
+  <Card title="提示词工程模式" href="/prompts" description="少讲玄学、多用结构化契约：防幻觉验收、反例约束与上下文压缩模板。" />
+  <Card title="Skills 设计与复用" href="/skills" description="如何把高频动作封装成跨 Agent 可安装的 SKILL.md，附本仓自带的技巧发布 Skill。" />
+  <Card title="端到端 AI 工作流" href="/workflows" description="从需求澄清、方案锁定、编码实现到异构审查与验证发布的闭环剧本。" />
+  <Card title="原子技巧速记（Notes）" href="/notes" description="短平快的日常实战技巧与避坑记录，3 分钟即看即用。" />
+  <Card title="关于我与开源作品" href="/about" description="梁飞的 AI Native 产研履历与 4 个开源 Agent 项目索引。" />
+</Cards>
+
+## 多语言支持与扩展
+
+本站采用**约定式多语言**结构：默认路径 `/` 为简体中文，`/en` 为英文，并已预留繁体中文（`zh-TW`）、日语（`ja`）、韩语（`ko`）的路由、UI 词典与多语言检索能力，后续按内容节奏逐步开启。

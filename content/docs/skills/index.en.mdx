@@ -1,0 +1,46 @@
+---
+title: Designing & Reusing Skills
+description: How to package recurring agent playbooks into portable SKILL.md modules, plus the built-in publishing skill shipped in this repository.
+icon: Wrench
+kind: skill
+tools: ["skills", "claude-code", "codex", "antigravity"]
+tags: ["skill-md", "automation", "reusable"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## When Should You Turn a Habit Into a Skill?
+
+Skip writing a Skill for one-off prompts. Promote a procedure into `skills/<skill-name>/SKILL.md` when at least two of these hold:
+
+- You have pasted the same instructions, templates, or checklists **3+ times in two weeks**;
+- The workflow has **hard gates that must never be skipped** (secret scanning, schema validation, bilingual parity);
+- You want identical execution standards across **Claude Code, Codex, and Antigravity**.
+
+## Four Criteria for High-Leverage Skills
+
+1. **Sharp routing `description`**: State both *when to trigger* and *when NOT to trigger* so the skill never hijacks unrelated turns.
+2. **Concise core SOP**: Keep `SKILL.md` focused and scannable; offload long templates into sibling `references/` files loaded on demand.
+3. **Deterministic scripts for deterministic checks**: Let scripts handle secret scanning, frontmatter validation, and builds — never rely on model eyesight.
+4. **Fail closed**: If a gate fails or privacy is uncertain, halt and report instead of bypassing checks.
+
+## Built-in Executable Skills in This Repo
+
+The root `skills/` folder follows the standard `SKILL.md` convention so agents can load or install skills directly:
+
+<Files>
+  <Folder name="skills" defaultOpen>
+    <Folder name="publish-ai-tip" defaultOpen>
+      <File name="SKILL.md" />
+    </Folder>
+  </Folder>
+</Files>
+
+### `publish-ai-tip`: Turn Live Discoveries Into Bilingual Docs in 3 Minutes
+
+Whenever a session yields a useful trick, invoke [`skills/publish-ai-tip/SKILL.md`](https://github.com/bluecoast1379/liangfei-dev/blob/main/skills/publish-ai-tip/SKILL.md):
+
+1. Extracts *When → What → Anti-patterns → Verified date/version* from the session;
+2. Writes synchronized Simplified Chinese (`.mdx`) and English (`.en.mdx`) pages (plus future enabled locales);
+3. Runs `pnpm run check` (secret scan + frontmatter check + typecheck + production build);
+4. Presents a clean diff ready for review and commit.

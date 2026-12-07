@@ -1,0 +1,31 @@
+---
+title: Antigravity 实战技巧
+description: 发挥 Antigravity 的内置浏览器实测、Skills/Rules 自动加载、Subagent 委派与多步 Workflow 编排优势。
+icon: Sparkles
+kind: tip
+tools: ["antigravity"]
+tags: ["browser", "skills", "subagents", "workflows"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## 1. 把“眼见为实”变成默认验收动作
+
+Antigravity 相比纯终端 Agent 最大的差异化之一，是**写完前端/文档站后能直接拉起内置浏览器真机验收**：
+
+- 改完路由、主题、多语言或搜索框后，明确要求它启动本地服务并在浏览器里依次点测：首页直出、中英切换、`⌘K` 搜索、暗黑模式切换、移动端抽屉导航，并检查控制台零报错。
+- 调研第三方模板、SaaS 文档或竞品落地页时，直接让浏览器子代理实看真实页面与授权协议，避免仅靠搜索摘要误判。
+
+## 2. 善用 Skills + Rules 分层，让能力按需激活
+
+- **常驻 Rules**：只放跨项目红线（分支规范、禁提密钥、交付前必跑验证）。
+- **模块化 Skills**：把某类专项工作流（如 Cloudflare 部署、Fumadocs 发版、技巧沉淀）写成独立 `SKILL.md`，平时零上下文消耗，命中意图再精准加载。
+
+## 3. 复杂任务用 Subagent 或 Workflow 拆分
+
+- **单一长链路委派**（例如跨站调研、大仓只读梳理、浏览器多步核查）→ 交给独立 Subagent，保持主对话上下文干净；
+- **多模块并行扇出**（例如批量翻译 20 篇文档到 `zh-TW`/`ja`/`ko` 并统一校验）→ 用 Workflow 脚本并行跑，再统一汇总验收。
+
+<Callout type="tip" title="给 Antigravity 下单的高效姿势">
+把复杂目标拆成「先读现状给方案 → 确认 3–4 个关键决策 → 端到端实现并实测验收」两步走，比上来直接写代码返工率低一个量级。
+</Callout>

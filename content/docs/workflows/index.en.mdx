@@ -1,0 +1,31 @@
+---
+title: End-to-End AI Workflows
+description: Connecting individual tricks into repeatable delivery loops — from falsifiable acceptance gates to low-friction knowledge publishing.
+icon: Workflow
+kind: workflow
+tools: ["claude-code", "codex", "antigravity", "skills"]
+tags: ["workflow", "delivery", "ci-cd", "dogfooding"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## Why Workflows Outperform Isolated Tips
+
+A single tip saves five minutes once; a workflow guarantees **ten consecutive deliveries without regressions**. Two loops anchor my daily work:
+
+### Loop 1: Six-Stage Product & Code Delivery
+
+1. **Plan**: Lock goal, non-goals, and falsifiable acceptance criteria before touching code.
+2. **Design**: Verify architecture, licensing/privacy boundaries, and installed APIs first.
+3. **Build**: Implement on isolated branches against real type definitions rather than guesswork.
+4. **Verify & Cross-Review**: Run typecheck, build, deploy dry-runs, and live browser QA; use a different model family for adversarial diff review.
+5. **Deploy**: Ship only after checks pass and verify live routes end to end.
+6. **Harden**: Encode recurring mistakes into check scripts, types, or CI so they cannot recur.
+
+### Loop 2: Two-Speed Knowledge Publishing (Dogfooding)
+
+Keeping an open-source playbook alive depends on minimizing publishing friction:
+
+- **Fast lane (3 min)**: Drop fresh daily discoveries straight into [Atomic Notes](/en/notes) with *problem → solution → verified date*.
+- **Slow lane (periodic synthesis)**: Once 3–5 notes cluster around a theme, distill them into a deep playbook page or an installable `skills/<name>/SKILL.md`.
+- **Single-command safety gate**: Run `pnpm run check` before pushing — secret scanning, frontmatter validation, TypeScript checks, and production build in one pass.

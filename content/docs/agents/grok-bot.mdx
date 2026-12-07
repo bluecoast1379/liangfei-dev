@@ -1,0 +1,39 @@
+---
+title: Grok Bot 实战技巧
+description: 用 Grok Bot 追踪 X（Twitter）实时技术情报、过滤营销噪音、提炼一线实践并转化为可验证选题。
+icon: Zap
+kind: tip
+tools: ["grok-bot"]
+tags: ["research", "x-twitter", "radar", "automation"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## 核心定位：你的“实时前沿雷达”，而不是代码执行器
+
+Grok Bot 最大的护城河是**原生直连 X（Twitter）实时讨论流**。大量 AI 工具的新功能、隐藏参数、刚发布的踩坑经验，往往比正式博客和搜索引擎早 1–2 周出现在 X 上。
+
+## 三个高频实用提问模式
+
+### 1. 过滤营销号，只抓一线开发者真实反馈
+
+```text
+检索近 7 天 X 上关于 [工具名 / 模型名，如 Claude Code Hooks / Codex / Fumadocs] 的真实工程实践讨论：
+- 过滤纯转发新闻、营销号和泛泛吹捧；
+- 只保留带具体配置片段、报错截图、基准对比或真实生产踩坑的帖子；
+- 按「可复现技巧 / 已知坑点 / 尚未证实的传言」三类输出，并附上原帖作者与链接。
+```
+
+### 2. 版本变更影响快筛
+
+每当常用模型、CLI 或框架发大版本时，让 Grok Bot 汇总「过去 72 小时社区反馈最多的 5 个 Breaking Changes 或回归 bug」，再去官方文档逐条核实，避免升级当天踩雷。
+
+### 3. 结合本仓库做“情报 → 验证 → 沉淀”闭环
+
+1. **Grok Bot 发现线索**：看到一个高赞 Agent 技巧（例如某条新的 context 压缩或 MCP 组合用法）；
+2. **本地真实复现**：在 Claude Code / Codex / Antigravity 里按真实项目跑一遍，验证是否真的有效；
+3. **写入 `liangfei.dev`**：只有**亲手实测通过**的技巧才标为 `status: verified` 发布，不搬运未经验证的二手神帖。
+
+<Callout type="warn" title="反幻觉边界">
+永远不要直接把 Grok Bot 汇总的 API 参数或 CLI 标志贴进生产代码——社媒帖子里经常混着旧版本语法或误解，务必以官方 Docs 或本地安装的 `.d.ts` / `--help` 为准。
+</Callout>

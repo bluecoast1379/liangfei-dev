@@ -1,0 +1,35 @@
+---
+title: Codex Playbook
+description: Writing sharp AGENTS.md contracts, running parallel Git worktrees, and using Codex as an adversarial cross-model reviewer.
+icon: Cpu
+kind: tip
+tools: ["codex"]
+tags: ["agents-md", "review", "sandbox", "parallel"]
+status: verified
+verifiedAt: "2026-12-07"
+---
+
+## 1. Lead With Executable Verification, Not Essay Context
+
+Codex excels when the task boundary and feedback loop are crisp:
+
+- Specify `scoped paths` + `exact verification commands` (e.g. `pnpm run check`) upfront.
+- Instruct it to inspect installed `.d.ts` definitions and local configs before writing code rather than relying on memorized framework syntax.
+
+## 2. Use Codex as an Adversarial Code Reviewer
+
+One of the highest-ROI workflows is **Build with Claude Code / Antigravity → Adversarial review with Codex**:
+
+```markdown
+Perform a read-only code review of the current branch diff against main, grouped by severity:
+1. Security & privacy: hardcoded secrets, account IDs, unsafe path handling, or auth leaks.
+2. Contract accuracy: mismatches between docs/README claims and actual code/routes/scripts.
+3. Edge cases & failure modes: empty inputs, malformed URLs, i18n fallbacks, missing build outputs.
+4. Complexity check: unnecessary dependencies or dead code that should be removed.
+
+For each finding include: file path, line number, reproduction trigger, and minimal fix.
+```
+
+## 3. Parallelize Independent Tasks With Git Worktrees
+
+When tackling 2–3 orthogonal tasks (e.g., translating docs, adding CI secret scans, polishing responsive CSS), give each Codex run its own `git worktree` so working trees never collide, then review and merge one by one.
